@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BaiheNovels — Переводы китайских байхэ новелл</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts with Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Настройка кастомной палитры и шрифтов в Tailwind
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F5',
+            blush: '#FCECE8',
+            peach: '#F5C6BA',
+            roseaccent: '#D98982',
+            plum: '#4A353B',
+            mauve: '#6E555B',
+            jade: '#3B7A67',
+            jadebg: '#E8F3EF',
+            gold: '#A67C52',
+            amberbg: '#FBF1E4',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Nunito', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(138, 92, 92, 0.12)',
+            card: '0 12px 35px -12px rgba(74, 53, 59, 0.08)',
+            hover: '0 16px 40px -12px rgba(217, 137, 130, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Плавный фоновый градиент с тёплыми персиково-кремовыми переливами */
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(245, 198, 186, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(252, 236, 232, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(245, 198, 186, 0.28) 0%, transparent 50%),
+        linear-gradient(180deg, #fffaf6 0%, #fcf2ee 50%, #fff8f4 100%);
+      color: #4A353B;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Тонкий декоративный узор и анимация плавающих элементов */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(3deg);
+      }
+    }
+
+    @keyframes floatPetal {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(8px) translateX(6px) rotate(-6deg);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .animate-float-petal {
+      animation: floatPetal 11s ease-in-out infinite;
+    }
+
+    /* Плавное свечение вокруг аватара */
+    .avatar-ring {
+      background: linear-gradient(135deg, #f7d6cd 0%, #ffffff 50%, #e4a399 100%);
+      box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.7),
+        0 14px 36px -8px rgba(217, 137, 130, 0.35);
+    }
+
+    /* Стеклянный эффект для карточек */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 198, 186, 0.45);
+    }
+
+    /* Плавный переход для кнопок и карточек */
+    .btn-smooth {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-smooth:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-smooth:active {
+      transform: translateY(0px) scale(0.985);
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased relative selection:bg-peach/40 selection:text-plum">
+
+  <!-- Декоративные фоновые облака и лепестки (SVG) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <!-- Облако слева сверху -->
+    <svg class="absolute -top-6 -left-16 w-64 h-36 text-peach/30 animate-float-slow" viewBox="0 0 220 110" fill="currentColor">
+      <path d="M40 85h135c18 0 32-12 32-27 0-14-12-26-27-27-5-17-21-29-40-29-18 0-33 10-39 25-4-1-8-2-12-2-17 0-31 12-34 27-2-1-4-1-6-1-16 0-29 11-29 24 0 13 9 20 20 20z"/>
+    </svg>
+
+    <!-- Облако справа -->
+    <svg class="absolute top-1/3 -right-20 w-72 h-40 text-blush/90 animate-float-petal" viewBox="0 0 220 110" fill="currentColor">
+      <path d="M40 85h135c18 0 32-12 32-27 0-14-12-26-27-27-5-17-21-29-40-29-18 0-33 10-39 25-4-1-8-2-12-2-17 0-31 12-34 27-2-1-4-1-6-1-16 0-29 11-29 24 0 13 9 20 20 20z"/>
+    </svg>
+
+    <!-- Маленькие парящие цветы / лепестки -->
+    <svg class="absolute top-24 right-[10%] w-8 h-8 text-roseaccent/25 animate-float-petal" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16 3c2 5 6 7 11 7-3 4-3 8 0 12-5 0-9 2-11 7-2-5-6-7-11-7 3-4 3-8 0-12 5 0 9-2 11-7z"/>
+    </svg>
+    <svg class="absolute bottom-28 left-[8%] w-7 h-7 text-roseaccent/20 animate-float-slow" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M16 3c2 5 6 7 11 7-3 4-3 8 0 12-5 0-9 2-11 7-2-5-6-7-11-7 3-4 3-8 0-12 5 0 9-2 11-7z"/>
+    </svg>
+    <svg class="absolute top-[55%] left-[6%] w-5 h-5 text-peach/60 animate-float-petal" viewBox="0 0 24 24" fill="currentColor">
+      <ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/>
+    </svg>
+    <svg class="absolute bottom-16 right-[12%] w-6 h-6 text-peach/50 animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+      <ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(28 12 12)"/>
+    </svg>
+  </div>
+
+  <!-- Основной контейнер страницы -->
+  <main class="relative z-10 max-w-[640px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- 1. Шапка / Профиль -->
+    <header class="glass-card rounded-3xl p-6 sm:p-8 text-center shadow-card mb-8">
+      <!-- Круглый аватар -->
+      <div class="relative inline-block mb-5">
+        <label
+          for="avatar-upload"
+          title="Нажмите, чтобы выбрать фото"
+          class="avatar-ring p-1.5 rounded-full block cursor-pointer group transition-transform duration-300 hover:scale-[1.02]"
+        >
+          <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden bg-white">
+            <img
+              id="avatar-preview"
+              src="GEM_PHOTO_C9BDD2E3-9264-4396-823A-1F99C925005F_L0_001_636E49C0-FB7D-4B1A-92E3-160FC85FA3A8_IMG_6266.png"
+              alt="Аватар BaiheNovels"
+              class="w-full h-full object-cover object-top"
+              style="border-radius: 50%; object-fit: cover;"
+              onerror="this.style.opacity='0'; document.getElementById('avatar-fallback').style.display='flex';"
+              onload="this.style.opacity='1'; document.getElementById('avatar-fallback').style.display='none';"
+            />
+            <div
+              id="avatar-fallback"
+              class="hidden absolute inset-0 flex-col items-center justify-center bg-blush/70 text-mauve text-xs font-semibold px-3 text-center"
+            >
+              <span>Выбрать фото</span>
+            </div>
+            <div
+              class="absolute inset-0 bg-plum/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center text-white text-xs font-semibold"
+            >
+              Сменить фото
+            </div>
+          </div>
+        </label>
+        <input id="avatar-upload" type="file" accept="image/*" class="hidden" />
+      </div>
+        </div>
+      </div>
+
+      <!-- Название (без изменений) -->
+      <h1 class="font-serif text-4xl sm:text-[42px] font-bold tracking-tight text-plum leading-none mb-3">
+        BaiheNovels
+      </h1>
+
+      <!-- Тонкий разделитель с ромбиком -->
+      <div class="flex items-center justify-center gap-3 my-4" aria-hidden="true">
+        <span class="h-px w-12 bg-peach/70"></span>
+        <span class="w-1.5 h-1.5 rotate-45 bg-roseaccent/60"></span>
+        <span class="h-px w-12 bg-peach/70"></span>
+      </div>
+
+      <!-- Описание (строго без смайликов и без изменений) -->
+      <div class="text-sm sm:text-[15px] leading-relaxed text-mauve max-w-md mx-auto mb-6 space-y-1.5">
+        <p class="font-semibold">Перевожу китайские байхэ новеллы на русский</p>
+        <p>Все мои переводы собраны здесь</p>
+        <p>Можете звать меня просто Ай, БайхэНовелс или даже Заводчанка (от «Байхэ Завод»)</p>
+      </div>
+
+      <!-- Кнопка TikTok -->
+      <a
+        href="https://www.tiktok.com/@baihenovels"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-smooth inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#4A353B] to-[#6B4A52] text-white font-semibold text-sm sm:text-[15px] shadow-soft hover:shadow-hover hover:from-[#3D2A2F] hover:to-[#5B3D45]"
+      >
+        <!-- Иконка TikTok (inline SVG) -->
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+        <span>TikTok • @baihenovels</span>
+      </a>
+    </header>
+
+    <!-- 2. Секция переводов -->
+    <section aria-labelledby="translations-heading" class="mb-8">
+      <!-- Заголовок секции -->
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-peach/80"></span>
+        <h2
+          id="translations-heading"
+          class="font-serif text-2xl sm:text-[28px] font-bold text-plum flex items-center gap-2"
+        >
+          <span>Мои переводы</span>
+        </h2>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-peach/80"></span>
+      </div>
+
+      <div class="space-y-4">
+
+        <!-- Карточка 1: Лицезреть дракона -->
+        <article class="glass-card rounded-3xl p-5 sm:p-6 shadow-card btn-smooth hover:shadow-hover">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+            <h3 class="font-serif text-2xl font-bold text-plum leading-snug">
+              Лицезреть дракона
+            </h3>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-jadebg text-jade border border-jade/20 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-jade"></span>
+              Завершён
+            </span>
+          </div>
+          <p class="text-sm text-mauve leading-relaxed mb-4">
+            Перевод полностью завершён! Читать можно в Telegraph через Telegram-канал или скачать удобный файл.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a
+              href="https://t.me/BaiheNovels/10"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-smooth inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-roseaccent to-[#C97670] text-white font-semibold text-sm shadow-sm hover:shadow-md"
+            >
+              <!-- Иконка Telegram -->
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+              </svg>
+              <span>Читать в Telegraph (Telegram)</span>
+            </a>
+
+            <a
+              href="https://t.me/BaiheNovels/10?comment=835"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-smooth inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cream border border-peach/80 text-plum font-semibold text-sm hover:bg-blush"
+            >
+              <!-- Иконка скачивания -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Скачать EPUB</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Карточка 2: Тысяча хитростей моей болезненной шицзунь -->
+        <article class="glass-card rounded-3xl p-5 sm:p-6 shadow-card btn-smooth hover:shadow-hover">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+            <h3 class="font-serif text-2xl font-bold text-plum leading-snug">
+              Тысяча хитростей моей болезненной шицзунь
+            </h3>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amberbg text-gold border border-gold/25 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              Онгоинг
+            </span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            <a
+              href="https://ficbook.net/readfic/019b5696-9835-798d-83e3-50a3bb9ffd69"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-smooth inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cream border border-peach/80 text-plum font-semibold text-sm hover:bg-blush"
+            >
+              <!-- Иконка книги -->
+              <svg class="w-4 h-4 shrink-0 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span>Читать на Ficbook</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Карточка 3: Госпожа президент — плакса -->
+        <article class="glass-card rounded-3xl p-5 sm:p-6 shadow-card btn-smooth hover:shadow-hover">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+            <h3 class="font-serif text-2xl font-bold text-plum leading-snug">
+              Госпожа президент — плакса
+            </h3>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amberbg text-gold border border-gold/25 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              Онгоинг
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a
+              href="https://ficbook.net/readfic/01a140eb-a919-7178-85b0-66b407f785db"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-smooth inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cream border border-peach/80 text-plum font-semibold text-sm hover:bg-blush"
+            >
+              <svg class="w-4 h-4 shrink-0 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span>Читать на Ficbook</span>
+            </a>
+
+            <a
+              href="https://readingbugs.org/story/gospozha-prezident-plaksa/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-smooth inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cream border border-peach/80 text-plum font-semibold text-sm hover:bg-blush"
+            >
+              <svg class="w-4 h-4 shrink-0 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              <span>Читать на Rebugs</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Карточка 4: Десять дней сплошных похорон -->
+        <article class="glass-card rounded-3xl p-5 sm:p-6 shadow-card btn-smooth hover:shadow-hover">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+            <h3 class="font-serif text-2xl font-bold text-plum leading-snug">
+              Десять дней сплошных похорон
+            </h3>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amberbg text-gold border border-gold/25 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              Онгоинг
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a
+              href="https://ficbook.net/readfic/01a1c6a1-691d-731e-a376-cf4a6b595575"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-smooth inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cream border border-peach/80 text-plum font-semibold text-sm hover:bg-blush"
+            >
+              <svg class="w-4 h-4 shrink-0 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span>Читать на Ficbook</span>
+            </a>
+
+            <a
+              href="https://readingbugs.org/story/desyat-dnej-sploshnyh-pohoron/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-smooth inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cream border border-peach/80 text-plum font-semibold text-sm hover:bg-blush"
+            >
+              <svg class="w-4 h-4 shrink-0 text-roseaccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+              <span>Читать на Rebugs</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. Важное примечание -->
+    <aside class="rounded-3xl p-5 sm:p-6 bg-[#FDF3EE]/90 border border-gold/25 shadow-sm mb-8">
+      <div class="flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-2xl bg-amberbg border border-gold/25 flex items-center justify-center shrink-0 text-gold mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm leading-relaxed text-mauve mb-3">
+            Ранее все переводы публиковались в Telegram-канале, однако доступ к нему был утерян.
+          </p>
+          <a
+            href="https://t.me/BaiheNovels"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-smooth inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/90 border border-gold/30 text-plum font-semibold text-sm hover:bg-amberbg"
+          >
+            <svg class="w-4 h-4 fill-current text-gold shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+            </svg>
+            <span>Архив Telegram (@BaiheNovels)</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 4. Футер -->
+    <footer class="text-center pb-4">
+      <p class="text-xs sm:text-sm text-mauve/80 font-medium">
+        © BaiheNovels
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Позволяет выбрать локальное фото для аватара по клику
+    const avatarInput = document.getElementById('avatar-upload');
+    const avatarPreview = document.getElementById('avatar-preview');
+    const avatarFallback = document.getElementById('avatar-fallback');
+
+    if (avatarInput && avatarPreview) {
+      avatarInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          avatarPreview.src = e.target.result;
+          avatarPreview.style.opacity = '1';
+          if (avatarFallback) avatarFallback.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  </script>
+</body>
+</html>
